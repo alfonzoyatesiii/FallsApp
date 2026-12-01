@@ -29,7 +29,7 @@ CSS = """
 :root, .stApp, [data-baseweb="popover"] { color-scheme: light; }
 html, body, .stApp, .stMarkdown, .stTextArea textarea, button, label, p, li { font-family: var(--sans); color: var(--ink); }
 .block-container { max-width: 1040px; padding: 4.5rem 1.2rem 4rem 1.2rem; }
-header[data-testid="stHeader"] { background: transparent; }
+header[data-testid="stHeader"] { background: var(--bg); border-bottom: 1px solid #d5deec; box-shadow: 0 2px 6px rgba(11,31,58,.06); }
 h1, h2, h3 { font-family: var(--serif); color: var(--blue-deep); }
 .stMarkdown p, .stMarkdown li { font-size: 1.05rem; line-height: 1.65; }
 a { color: var(--blue); }
