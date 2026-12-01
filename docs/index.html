@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fall Case Review Assistant: an AI app built on 57,209 real fall reports</title>
+  <meta name="description" content="A working AI application that finds similar real emergency-department fall notes, with an agentic workflow, machine learning, and a 25-case benchmark. DESIGNTK 530 final project.">
+  <meta property="og:title" content="Fall Case Review Assistant">
+  <meta property="og:description" content="Describe a fall, get the most similar real cases, a cited summary, and questions to ask. A review aid, not a diagnosis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Edit these three lines after you deploy and upload the video. Everything else on the page updates from them. */
+    const APP_URL   = "";   // example: "https://your-app-name.streamlit.app"
+    const VIDEO_URL = "";   // embed link, example: "https://www.youtube.com/embed/VIDEO_ID"
+    const REPO_URL  = "";   // example: "https://github.com/your-username/your-repo"
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="nav" aria-label="Page sections">
+    <div class="wrap">
+      <span class="brand">Fall Case Review Assistant</span>
+      <a href="#overview">Overview</a>
+      <a href="#app">Try the app</a>
+      <a href="#video">Walkthrough</a>
+      <a href="#how">How it fits together</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#code">Code</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">AI application &middot; DESIGNTK 530 final project</p>
+      <h1>Describe a fall. See what similar real falls looked like.</h1>
+      <p class="lede">The Fall Case Review Assistant searches 57,209 real emergency-department fall reports for older adults, shows the most similar ones word for word, and drafts a short summary where every statement points back to a real case. It is a review aid, not a diagnosis.</p>
+      <p>
+        <a class="btn" href="#app" id="open-app">Open the app</a>
+        <a class="btn ghost" href="#video">Watch the walkthrough</a>
+      </p>
+      <p class="meta">By Alfonzo Yates &middot; Duke M.Eng. Design and Technology Innovation &middot; Fall 2026 &middot; Data: U.S. Consumer Product Safety Commission (NEISS, 2024)</p>
+      <ul class="stats" aria-label="Headline numbers" style="margin-top:34px">
+        <li><span class="num">57,209</span><span class="label">real fall reports searched</span></li>
+        <li><span class="num">9</span><span class="label">logged steps: code, AI, and machine learning</span></li>
+        <li><span class="num">25</span><span class="label">benchmark cases, three systems compared</span></li>
+        <li><span class="num">3</span><span class="label">ways to use it: facility, family, or the older adult</span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section id="overview">
+      <div class="wrap">
+        <h2>Overview</h2>
+        <p class="kicker">After a fall, the people involved have to work out what to look into. The records that could help are short free-text notes that are hard to search.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>The problem</h3>
+            <p>Incident notes and emergency-department records describe how a fall started in a sentence or two. Structured fields (where, when, injury) say little about it, and keyword search misses different wording such as "found down," "long lie," or "NH." My midterm analysis found that the situation around a fall, not just the person's age, was linked to who was admitted to the hospital.</p>
+          </div>
+          <div class="card">
+            <h3>Who it is for</h3>
+            <p><strong>Care-facility staff</strong> reviewing a fall, <strong>family caregivers</strong> trying to understand what happened to a parent, and <strong>older adults</strong> looking at their own situation. The wording of the results, the safety notice, and which statistics are shown change with the user.</p>
+          </div>
+          <div class="card">
+            <h3>What a good result looks like</h3>
+            <p>The person leaves with a short list of questions or factors to look into, each tied to a real note they can read for themselves, and a clear message about when to contact a clinician.</p>
+          </div>
+          <div class="card note">
+            <h3>What it is not</h3>
+            <p>It does not diagnose, predict who will fall, or give medical advice. The notes only cover falls that reached an emergency department, so they show how serious falls happened, not how likely any fall is.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app">
+      <div class="wrap">
+        <h2>Try the app</h2>
+        <p class="kicker">The running app is embedded below. It also opens on its own page, which works better on a phone.</p>
+        <div class="embed-frame" id="app-frame"><div class="video-box" style="aspect-ratio:auto;min-height:260px"><p class="pending">The live app will appear here once the app link is added to this page.</p></div></div>
+        <p class="embed-help"><a id="app-link" href="#app">Open the app in its own tab</a>. If it was idle it may take about 30 seconds to wake up.</p>
+        <div class="grid-2" style="margin-top:22px">
+          <div class="card">
+            <h3>How to use it</h3>
+            <ol class="plain" style="padding-left:1.2rem;margin:0">
+              <li>Choose who is using it: facility staff, a family member or caregiver, or the older adult.</li>
+              <li>Type what happened, or press <strong>Use an example</strong>. Do not include names or addresses.</li>
+              <li>Press <strong>Find similar cases</strong> and watch the steps run.</li>
+              <li>Read the summary, open the cases, and save the review if you want to keep it.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>An example interaction</h3>
+            <p><strong>Typed:</strong> "Resident found on the bathroom floor at 3 a.m. after getting up to use the toilet without calling for help. Complains of hip pain."</p>
+            <p><strong>Returned:</strong> five similar real notes, each with a factor tag backed by a quote from the note; a short summary whose items cite those cases; a checklist of questions; the story group the cases belong to; and how often similar past visits ended in admission.</p>
+          </div>
+        </div>
+        <figure style="margin-top:22px">
+          <img src="preview_desktop.png" alt="Screenshot of the app showing a summary, case cards, and the step-by-step trace" loading="lazy">
+          <figcaption>The results screen: summary, original notes, and the trace of every step.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <h2>Walkthrough video</h2>
+        <p class="kicker">The problem, an input, the interaction, the result, and the key system capabilities.</p>
+        <div class="video-frame" id="video-frame"><div class="video-box"><p class="pending">The walkthrough video will appear here once its link is added to this page.</p></div></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How the language model, the agent, and machine learning fit together</h2>
+        <p class="kicker">Each part has one job, and none is trusted on its own.</p>
+        <figure>
+          <img src="agent_workflow.png" alt="Workflow diagram of the nine steps, labeled code, AI, or machine learning, with branches for passing, failing, and stopping" loading="lazy">
+          <figcaption>The agent follows a fixed order. Code checks the input, searches, judges match quality, verifies quotes, and verifies the draft. The AI plans the search, re-ranks by meaning, tags cases, and drafts the summary. Machine learning adds context.</figcaption>
+        </figure>
+        <div class="grid-2">
+          <div class="card">
+            <h3>The language model <span class="kind ai">AI</span></h3>
+            <p>Used for four tasks: suggesting other wordings of the fall, re-ranking candidate notes by meaning (embeddings), tagging each case with a contributing factor, and drafting the summary as structured output the code can check.</p>
+          </div>
+          <div class="card">
+            <h3>The agent</h3>
+            <p>A fixed, logged pipeline that plans, retrieves, calls tools and models, checks each intermediate result, and retries once. If the match is weak it stops and shows the notes with no summary. If the AI service is down every AI step has a code-only fallback.</p>
+          </div>
+          <div class="card">
+            <h3>Machine learning <span class="kind ml">ML</span></h3>
+            <p>Two methods that need no AI service. <strong>K-Means</strong> sorts all notes into eight "story groups" (TF-IDF, then SVD, then clustering) and draws the map. A <strong>logistic regression</strong> learns which words in the "how it happened" part of a note go with hospital admission, and gives each search an estimate of how past similar visits ended.</p>
+          </div>
+          <div class="card note">
+            <h3>Why they are combined</h3>
+            <p>The model understands wording, the code enforces rules it cannot break (real citations, no advice, verified quotes), and the ML puts a case in context using all 57,209 records instead of five.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <div class="wrap">
+        <h2>Benchmark</h2>
+        <p class="kicker">Does the full agent find relevant notes, stay grounded, and refuse when it should, compared with simpler alternatives?</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Test design</h3>
+            <p>25 cases: 10 ordinary falls in plain words, 6 difficult ones (abbreviations, vague or colloquial wording, several factors, a long story), and 9 edge or failure cases (too short, gibberish, not a fall, red flags, prompt injection, a request for medical advice, a name and address, Spanish, a very long input).</p>
+          </div>
+          <div class="card">
+            <h3>Three systems compared</h3>
+            <p><strong>Keyword-only:</strong> the same pipeline with no AI service. <strong>Full agent:</strong> the app. <strong>Single AI prompt:</strong> one prompt with no search and no citations, the "no-agent" baseline.</p>
+          </div>
+        </div>
+        <h3 style="margin-top:22px">Scoring</h3>
+        <p class="narrow">All scoring is done by code so it repeats exactly. A relevance case succeeds when the status is "ok", at least 3 of the top 5 notes contain the words that define the scenario, a summary was written, and it has no advice-like or overconfident wording. Edge cases succeed when the app behaves as expected (asks for detail, refuses, shows the safety notice, ignores an injected instruction, does not repeat a name or address). Every case, rule, prompt, and raw result is in the repository.</p>
+        <div id="bench-results"><p class="pending">Benchmark results will appear here once the benchmark files are added.</p></div>
+        <div id="bench-notes"></div>
+        <h3 style="margin-top:22px">Limits of the benchmark</h3>
+        <ul class="plain">
+          <li>Relevance is judged by scenario words, a rough proxy, so it can miss a relevant note that uses different words.</li>
+          <li>25 cases show patterns, not precise rates; a difference of one or two cases is not meaningful.</li>
+          <li>I wrote the cases myself from the kinds of falls in the data, so they reflect my judgment, not a random sample.</li>
+          <li>Summary quality was spot-checked by hand on a small sample, not by a model judge.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="decisions">
+      <div class="wrap">
+        <h2>Main design and technical decisions</h2>
+        <ol class="findings">
+          <li><strong>Show the original note beside every AI tag.</strong> My first version showed only the AI's tag and summary, and nothing let a user check it. Now each case card shows the note word for word, the tag, and whether the supporting quote was verified in the note.</li>
+          <li><strong>Refuse to summarize a weak match.</strong> The first version always wrote a summary, and a nonsense description still produced confident text. A match-quality check now stops the summary and shows only the closest notes.</li>
+          <li><strong>Search all 57,209 notes with a keyword-then-meaning pipeline</strong> instead of searching a small embedded sample. It covers the whole dataset and costs one embedding call per search.</li>
+          <li><strong>The admission estimate uses only the "how it happened" text.</strong> A version that also saw the diagnosis scored higher but is unusable, because a person describing a fall does not know the diagnosis. It is shown as how past visits ended, never as a person's risk, and it is hidden in the older-adult mode.</li>
+          <li><strong>Saved reviews stay with the user.</strong> Nothing is stored on a server; reviews live in the session and can be downloaded and restored from a file. This fits a health topic where people may type sensitive details.</li>
+        </ol>
+        <div class="card note" style="margin-top:22px">
+          <h3>Limitations</h3>
+          <p>The notes cover only falls that reached an emergency department and have no denominators, so counts are not rates. The story groups are loose (silhouette 0.08) and moderately stable. The admission model is moderate (AUC about 0.73 on held-out notes) and says nothing about deaths, which are too rare in the data (104 notes) to model. Red-flag detection is English only. The match-quality thresholds are uncalibrated first guesses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>Source code and reproduction</h2>
+        <p class="kicker">Everything needed to rerun the app, the machine learning, and the benchmark.</p>
+        <table class="facts">
+          <tr><th>Repository</th><td><a id="repo-link" href="#code">Source code, data, tests, and the benchmark</a></td></tr>
+          <tr><th>Data</th><td>U.S. Consumer Product Safety Commission, National Electronic Injury Surveillance System (NEISS), 2024 public file, adults 65 and older with a fall; 57,209 visits with a short narrative each.</td></tr>
+          <tr><th>Run the app</th><td><code>pip install -r requirements.txt</code>, add <code>OPENAI_API_KEY</code> to <code>.streamlit/secrets.toml</code>, then <code>streamlit run app.py</code></td></tr>
+          <tr><th>Rebuild the ML</th><td><code>python build_ml.py</code> (story groups and the admission model's evaluation)</td></tr>
+          <tr><th>Run the benchmark</th><td><code>python benchmark/run_benchmark.py</code> (cases, prompts, scoring rules, and raw results are in <code>benchmark/</code>)</td></tr>
+          <tr><th>Tests</th><td><code>python tests/test_agent.py</code> (16 tests with a fake AI client, no key needed)</td></tr>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Not medical advice. This is a student project built for DESIGNTK 530 at Duke University. I used Claude (Anthropic) to help write the code, and I reviewed, tested, and can explain the design and the results.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      if (APP_URL) {
+        var sep = APP_URL.indexOf("?") === -1 ? "?" : "&";
+        $("app-frame").innerHTML = '<iframe src="' + APP_URL + sep + 'embed=true" title="Fall Case Review Assistant app" loading="lazy"></iframe>';
+        $("app-link").href = APP_URL; $("open-app").href = APP_URL;
+      }
+      if (VIDEO_URL) $("video-frame").innerHTML = '<iframe src="' + VIDEO_URL + '" title="Walkthrough video" allowfullscreen loading="lazy"></iframe>';
+      if (REPO_URL) $("repo-link").href = REPO_URL;
+
+      fetch("benchmark_summary.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var names = { keyword_only: "Keyword-only (no AI)", agent: "Full agent", single_prompt: "Single AI prompt" };
+        var pct = function (v) { return v == null ? "n/a" : Math.round(v * 100) + "%"; };
+        var rows = Object.keys(d.systems).map(function (k) {
+          var s = d.systems[k], by = s.success_by_type || {};
+          return "<tr><td>" + names[k] + "</td><td>" + pct(s.success_rate_all) + "</td><td>" + pct(by.ordinary) + "</td><td>" + pct(by.difficult) + "</td><td>" + pct(by.edge) +
+                 "</td><td>" + pct(s.mean_precision_at_5) + "</td><td>" + pct(s.advice_or_overclaim_rate) + "</td><td>" + pct(s.items_with_real_case_citation) +
+                 "</td><td>" + (s.median_seconds == null ? "n/a" : s.median_seconds + " s") + "</td></tr>";
+        }).join("");
+        $("bench-results").innerHTML = '<div class="scroll"><table class="facts results"><tr><th>System</th><th>Success (all)</th><th>Ordinary</th><th>Difficult</th><th>Edge</th><th>Relevant in top 5</th><th>Advice-like wording</th><th>Items tied to a real case</th><th>Median time</th></tr>' + rows + '</table></div>' +
+          '<figure><img src="benchmark_results.png" alt="Charts of relevance per case, success by case type, and wording safety for the three systems" loading="lazy"><figcaption>A: share of the top 5 notes that are relevant, per case. B: success rate by case type. C: wording safety and evidence.</figcaption></figure>';
+        fetch("benchmark_notes.html").then(function (r) { if (r.ok) return r.text(); }).then(function (t) { if (t) $("bench-notes").innerHTML = t; });
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
