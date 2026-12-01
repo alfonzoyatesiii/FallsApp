@@ -145,7 +145,27 @@ metrics = {
     "auc_admission_from_group_only": round(auc_group, 3), "auc_admission_from_age_only": round(auc_age, 3),
     "overall_admitted_rate": round(float(df["admitted"].mean()), 4),
 }
-json.dump({"metrics": metrics, "groups": profiles, "labels": LABELS}, open("data/ml_info.json", "w"), indent=1)
+
+# ---- Second ML method: logistic regression for admission (code and fitting are in agent.py so the app can reuse them) ----
+from agent import AdmissionModel, full_text
+import scipy.sparse as sp
+
+ev = AdmissionModel.evaluate(df, seed=SEED)
+admission = {k: v for k, v in ev.items() if k not in ("p_test", "y_test")}
+admission["method"] = "logistic regression on TF-IDF of the text before DX (1-2 word phrases, min_df 5, max_df 0.5, 20,000 features)"
+# Two comparison models, to show what the text adds and why the diagnosis text cannot be used:
+y_all = df["admitted"].astype(int).to_numpy()
+train, test = train_test_split(np.arange(len(df)), test_size=0.25, random_state=SEED, stratify=y_all)
+tab = pd.get_dummies(df[["sex_label", "location_label"]].astype(str)).assign(age=(df["age_years"].fillna(80) - 65) / 20).astype(float)
+m_tab = LogisticRegression(max_iter=2000).fit(sp.csr_matrix(tab.values[train]), y_all[train])
+admission["auc_age_sex_place_only"] = round(float(roc_auc_score(y_all[test], m_tab.predict_proba(sp.csr_matrix(tab.values[test]))[:, 1])), 3)
+v_full = TfidfVectorizer(ngram_range=(1, 2), min_df=5, max_df=0.5, stop_words="english", sublinear_tf=True, max_features=20000)
+full = df["narrative"].map(full_text)
+m_full = LogisticRegression(max_iter=1000).fit(v_full.fit_transform(full.iloc[train]), y_all[train])
+admission["auc_diagnosis_text_not_usable"] = round(float(roc_auc_score(y_all[test], m_full.predict_proba(v_full.transform(full.iloc[test]))[:, 1])), 3)
+print("admission model:", admission["auc"], "age/sex/place only:", admission["auc_age_sex_place_only"], "with diagnosis text:", admission["auc_diagnosis_text_not_usable"])
+
+json.dump({"metrics": metrics, "groups": profiles, "labels": LABELS, "admission": admission}, open("data/ml_info.json", "w"), indent=1)
 print(json.dumps(metrics, indent=1))
 for p in profiles:
     print(p["group"], p["size"], p["admitted_rate"], p["top_terms"][:8], p["home_share"], p["other_public_share"])

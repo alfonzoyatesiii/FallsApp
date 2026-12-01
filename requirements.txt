@@ -4,3 +4,4 @@ numpy
 scikit-learn
 openai>=1.50
 plotly
+matplotlib

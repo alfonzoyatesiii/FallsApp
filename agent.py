@@ -20,6 +20,8 @@ import time
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
 
 try:
     import openai
@@ -185,6 +187,67 @@ class SearchIndex:
         order = np.argsort(-scores)[:k]
         order = order[scores[order] > 0]  # drop rows that share no words with the query
         return order, scores[order]
+
+
+# ======================================================================
+# 3b. SECOND ML METHOD: logistic regression for "how often did similar past visits end in admission?"
+# Uses only the words that describe how the fall happened (text before "DX"), because a person describing a fall
+# does not know the diagnosis yet. It is fitted when the app starts (a few seconds) and cached.
+# ======================================================================
+LOGREG_C = 1.0
+
+
+def _admission_vectorizer():
+    return TfidfVectorizer(ngram_range=(1, 2), min_df=5, max_df=0.5, stop_words="english", sublinear_tf=True,
+                           max_features=20000, dtype=np.float32)
+
+
+class AdmissionModel:
+    def __init__(self, df):
+        self.vec = _admission_vectorizer()
+        X = self.vec.fit_transform(df["narrative"].map(mechanism_text))
+        y = df["admitted"].astype(int).to_numpy()
+        self.model = LogisticRegression(max_iter=1000, C=LOGREG_C).fit(X, y)
+        self.base_rate = float(y.mean())
+        self.terms = np.asarray(self.vec.get_feature_names_out())
+
+    def estimate(self, description, n_words=3):
+        """Predicted share of similar past visits that ended in admission, plus the words that moved it up or down."""
+        x = self.vec.transform([mechanism_text(description)])
+        p = float(self.model.predict_proba(x)[0, 1])
+        pushes = x.multiply(self.model.coef_[0]).tocsr()  # word weight x model coefficient, only for words present
+        idx, vals = pushes.indices, pushes.data
+        order = np.argsort(vals)
+        up = self._pick([self.terms[idx[j]] for j in order[::-1] if vals[j] > 0.02], n_words)
+        down = self._pick([self.terms[idx[j]] for j in order if vals[j] < -0.02], n_words)
+        return {"p": p, "base_rate": self.base_rate, "up": up, "down": down, "known_words": int(len(idx))}
+
+    @staticmethod
+    def _pick(words, n):
+        """First n words, skipping a word that is part of a phrase already chosen (or the other way round)."""
+        chosen = []
+        for w in words:
+            if not any(w in c or c in w for c in chosen):
+                chosen.append(w)
+        return chosen[:n]
+
+    @staticmethod
+    def evaluate(df, seed=42):
+        """Held-out check (75/25 split) that is reported in the README: AUC, Brier score, and calibration by decile."""
+        from sklearn.metrics import brier_score_loss
+        from sklearn.model_selection import train_test_split
+        y = df["admitted"].astype(int).to_numpy()
+        train, test = train_test_split(np.arange(len(df)), test_size=0.25, random_state=seed, stratify=y)
+        texts = df["narrative"].map(mechanism_text)
+        vec = _admission_vectorizer()
+        model = LogisticRegression(max_iter=1000, C=LOGREG_C).fit(vec.fit_transform(texts.iloc[train]), y[train])
+        p = model.predict_proba(vec.transform(texts.iloc[test]))[:, 1]
+        decile = pd.qcut(p, 10, labels=False, duplicates="drop")
+        table = pd.DataFrame({"pred": p, "obs": y[test], "d": decile}).groupby("d").mean().round(3)
+        return {"auc": round(float(roc_auc_score(y[test], p)), 3), "n_train": int(len(train)), "n_test": int(len(test)),
+                "brier": round(float(brier_score_loss(y[test], p)), 3),
+                "brier_constant": round(float(brier_score_loss(y[test], np.full(len(test), y[train].mean()))), 3),
+                "calibration_pred": table["pred"].tolist(), "calibration_obs": table["obs"].tolist(), "p_test": p, "y_test": y[test]}
 
 
 # ======================================================================
@@ -539,12 +602,12 @@ def _synthesize(desc, mode, cases, llm, run):
     return _template_summary(cases, mode)
 
 
-def run_agent(description, mode, place, age_band, llm, index, groups, info, labels, on_step=None, k=5):
+def run_agent(description, mode, place, age_band, llm, index, groups, info, labels, on_step=None, k=5, admission=None):
     """Run the whole pipeline. Returns a dict the interface can render. Never raises for expected failures."""
     run = Run(on_step)
     desc = " ".join(str(description).split())[:MAX_DESCRIPTION]
     result = {"status": "ok", "mode": mode, "description": desc, "flags": [], "plan": None, "cases": None, "summary": None,
-              "group_context": None, "warnings": run.warnings, "trace": run.trace, "degraded": False,
+              "group_context": None, "admission": None, "warnings": run.warnings, "trace": run.trace, "degraded": False,
               "similarity_kind": "keyword", "filters": {"place": place, "age": age_band}, "ai_available": llm.available}
 
     # 1 intake
@@ -602,6 +665,11 @@ def run_agent(description, mode, place, age_band, llm, index, groups, info, labe
     # 6 tag, 7 groups
     cases = _tag_cases(cases, llm, run)
     result["group_context"] = _group_context(cases, groups, info, labels, run)
+    t0 = time.time()
+    if admission is not None and result["status"] == "ok":
+        result["admission"] = admission.estimate(desc)
+        run.log("Estimate admission context", "ml", "done",
+                f"logistic regression: about {result['admission']['p'] * 100:.0f}% of past visits with notes like this ended in admission", t0)
 
     # 8-9 summary (skipped for weak matches)
     if result["status"] == "ok":

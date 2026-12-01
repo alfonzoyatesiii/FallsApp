@@ -1,20 +1,22 @@
 # Fall Case Review Assistant
 
-Alfonzo Yates - DESIGNTK 530 Final Project, Checkpoint 2 
+DESIGNTK 530 Final Project · Alfonzo Yates · Duke M.Eng. Design and Technology Innovation
 
-**Live app:** https://fallsapp-hpi9iyqtpdcxdmubtxxxrb.streamlit.app/ 
+**Live app:** _paste your Streamlit Cloud link here_  
+**Portfolio page:** _paste your GitHub Pages link here_  
+**Walkthrough video:** _paste your video link here_
 
 A web app where a person describes a fall in their own words and gets the most similar real emergency-department notes, a short cited summary, and a checklist of questions to ask. It does **not** diagnose, predict who will fall, or give medical advice.
 
-For this checkpoint I mainly wanted to focus on functionality. Next, I will enlarge the app's capabilities across multiple screens and added functionalities.
-
 ![The app on a phone](docs/preview_phone.png)
 
-> AI disclosure: Claude helped write the code in this repo, and the code files say so. I reviewed the logic and ran tests.
+> AI disclosure: Claude (Anthropic) helped write the code in this repo, and the code files say so. I reviewed the logic and ran the tests listed at the bottom.
 
 ---
 
 ## 1 Define your scope, users and objective(s)
+
+> *Requirements: a focused use case (not a generic chatbot); target users, their problem, and when they would use it; what a successful interaction enables; the architecture diagram; at least one input and its modality, one output, and one user decision, system action, and user outcome; any deviation from the dataset plan; and an interface sketch.*
 
 ### Use case and objective
 **Problem.** After a fall, the people involved need to work out what to look into and what to change. Incident notes and emergency-department records are short free text, and the structured fields (where, when, injury) say little about how the fall started. Finding similar past cases means reading notes by hand or searching exact keywords, which miss different wording such as "found down," "long lie," or "NH."
@@ -35,7 +37,7 @@ Last week's architecture, following the course template:
 
 ![Architecture diagram](docs/architecture.png)
 
-*What changed in the build:* the search does not use a precomputed vector index. It runs a keyword search over all 57,209 notes, then re-ranks the top 60 with embeddings at run time. The ML box is now TF-IDF + SVD + K-Means (the random forest and regression were dropped, see section 4). Records are not stored in a database, and the flag log lasts for the session only.
+*What changed in the build:* the search does not use a precomputed vector index. It runs a keyword search over all 57,209 notes, then re-ranks the top 60 with embeddings at run time. The ML box is now TF-IDF + SVD + K-Means for story groups, plus a logistic regression for admission context (the random forest was dropped, see section 4). Records are not stored in a database, and the flag log lasts for the session only.
 
 ### Inputs, outputs, decision, action, and outcome
 **Input and modality:** text. The user types a description of the fall (optional place and age filters are dropdowns). **Output:** five similar real cases with the original note, a cited summary, and questions to check. **Successful interaction:** the person leaves knowing what similar falls looked like and what to look into or ask about, and can trace every statement back to a real note.
@@ -51,9 +53,9 @@ Last week's architecture, following the course template:
 ### Interface sketch
 Last week's sketch:
 
-![Interface sketch](docs/interface_sketch.jpeg)
+![Interface sketch](docs/interface_sketch.png)
 
-Built in this checkpoint: the three-way mode choice, the description box and filters, similar cases with the original note and a tag, a flag button, the safety notice, and a low-match warning. Not built yet: voice input, the factor bar chart, the PDF export (a text download is provided instead), the room checklist, and the share button.
+Built: the three-way mode choice, the description box and filters, similar cases with the original note and a tag, a flag button, the safety notice, a low-match warning, a saved-reviews screen with download and restore, and an evaluation screen. Not built: voice input, the factor bar chart, the PDF export (a text download is provided instead), the room checklist, and a share button.
 
 ### Dataset continuity: deviations and iterations
 - **Same data.** The 2024 NEISS public file of emergency-department visits for falls by adults 65 and older (57,209 visits), with the narrative as the searchable text.
@@ -65,11 +67,13 @@ Built in this checkpoint: the three-way mode choice, the description box and fil
 
 ## 2 Establish the User Experience and Service Design
 
-**Understandable without me present.** The first screen shows a three-step explainer (describe, compare, review), a plain statement of what the tool is not, and a privacy note. The "How it works" tab explains the steps in plain words. **Navigation and structure.** Three tabs: *Check a fall* (the tool), *How it works* (the agent steps), and *About the data and models* (the ML evidence).
+> *Requirements: a usable interface with clear navigation, feedback, error/empty states, and enough explanation for a new visitor to understand it without me present; at least two consequential UX or product decisions, including how I revised the experience after building or testing it.*
+
+**Understandable without me present.** The first screen shows a three-step explainer (describe, compare, review), a plain statement of what the tool is not, and a privacy note. The "How it works" tab explains the steps in plain words. **Navigation and structure.** Five screens in a top menu: *Check a fall* (the tool), *Saved reviews* (keep, annotate, download, and restore reviews), *How it works* (the agent steps), *Evaluation* (the benchmark), and *Data and models* (the ML evidence).
 
 **Feedback while it works.** A live step-by-step status appears while the assistant runs, followed by a "How this answer was produced" table showing each step, whether it used code, AI, or ML, and how long it took. Each case has a "this tag looks wrong" button.
 
-**States designed.** First visit (a 3-step explainer), loading, success, weak match, no match, description too short, AI unavailable (reduced mode), no key (offline mode), and unexpected error. The layout was checked at phone width and desktop width, and the colors follow my portfolio site.
+**States designed.** First visit (a 3-step explainer), loading, success, weak match, no match, description too short, AI unavailable (reduced mode), no key (offline mode), and unexpected error. The layout was checked at phone width (390 px) and desktop width (1100 px), and the colors follow my portfolio site.
 
 ![Desktop preview](docs/preview_desktop.png)
 
@@ -79,11 +83,16 @@ Built in this checkpoint: the three-way mode choice, the description box and fil
 2. **Refuse to summarize when the match is weak.**
    *First version:* always wrote a summary. *Problem found when I tried a nonsense description:* it still produced confident text. *Revision:* a match-quality check, a "weak match" state that shows notes but no summary, and a separate no-results state.
 
+3. **Keep saved reviews with the user, not on a server.**
+   *Plan:* user accounts and a database. *Decision:* reviews are kept in the session and the user downloads them to a file and uploads it later to restore them. The topic involves health details people may not want stored, a database would need logins and privacy handling, and a file keeps the user in control. The cost is that reviews do not follow someone to a new device unless they carry the file.
+
 **Smaller revisions.** The safety notice moved above all results and changes with the mode. Admission rates are hidden in the older-adult mode. Plain-language labels replaced category codes.
 
 ---
 
 ## 3 Integrate an LLM and an agentic workflow
+
+> *Requirements: an LLM used for a meaningful task; a multi-step agent that retrieves, invokes tools or models, checks intermediate output, or iterates (a fixed sequence is acceptable if its steps and purpose are clear); the workflow shown with input, stages or tools, data accessed, outputs, and decision points; guardrails, failure modes, and what happens when the system cannot answer reliably.*
 
 The assistant follows a fixed, nine-step order. It does not choose its own steps, which keeps it predictable and checkable. Each step is shown on screen under "How this answer was produced."
 
@@ -100,7 +109,7 @@ The assistant follows a fixed, nine-step order. It does not choose its own steps
 | 4 Re-rank | OpenAI embeddings | The 60 candidate notes | Top 5 cases | None (failure keeps keyword order) |
 | 5 Check quality | Python thresholds | Similarity scores | Strong, weak, or none | Stop, widen a filter, or continue |
 | 6 Tag | OpenAI chat model + Python check | The 5 notes | Factor tag with a verified quote | Quote not in the note? Mark "unverified" |
-| 7 Story group | K-Means (offline ML) | Precomputed groups | Group label, mixed-results warning | Warn if cases disagree |
+| 7 ML context | K-Means and logistic regression (offline ML, no AI service) | Precomputed groups; the description's wording | Story group, admission estimate, mixed-results warning | Warn if cases disagree |
 | 8 Draft | OpenAI chat model | The 5 notes and tags only | Summary and checklist | None |
 | 9 Verify | Python rules | The draft and the 5 case ids | Verified summary | Pass, retry once, or fixed wording |
 
@@ -130,6 +139,8 @@ The match-quality check (step 5) is the safeguard. If even the best note is a po
 
 ## 4 Incorporate traditional machine learning
 
+> *Requirements: at least one non-LLM method; the question it answers and why it fits; preprocessing, feature selection, fitting, and how outputs are interpreted; a consequential role in the app; and limitations with evidence.* This project uses two methods: **TF-IDF + SVD (a PCA-style compression) + K-Means clustering** for story groups (with PCA for the map), and a **logistic regression** for admission context (described after the K-Means section).
+
 ### The question, in plain terms
 *"What kinds of fall stories show up in these notes, and which kind is this case most like?"* The notes do not come with a label for story type, so the computer has to find the groups on its own. This is called clustering. It fits because the app needs readable background for a case ("this looks like the bed-exit group"), not a prediction. I did not train a model to predict admission or fall risk: the data only includes people who reached an emergency department, so a risk score would be misleading.
 
@@ -149,6 +160,7 @@ Each group got a plain-language name that I wrote after reading its most common 
 - For facility and family use, it shows how often that group's past visits ended in admission, compared with all notes.
 - A **"mixed results" warning** appears when fewer than 40% of the matched cases share a group.
 - A **story map** shows where the matched cases sit among the other notes.
+- A second model, described next, adds an estimate of how past similar visits ended.
 
 ### How well it works (limitations, with evidence)
 | Measure | Result | What it means |
@@ -163,23 +175,84 @@ Because of this, the groups are used as **rough background**, never as a score f
 
 *Technical settings (for reference):* TF-IDF with 1 to 2 word phrases, min_df 5, max_df 0.5, 20,000 features, sublinear term frequency; TruncatedSVD with 50 components and normalization; K-Means with k = 8 chosen for readable group sizes (silhouette keeps rising with larger k, so it did not pick a clear winner); PCA to 2 dimensions for the map. Code is in `build_ml.py`.
 
+### Second method: logistic regression for "how did past visits like this end?"
+**The question, in plain terms.** *"Of past emergency-department visits whose notes read like this fall, how many ended in hospital admission?"* A logistic regression is a simple model that learns, from the 57,209 notes, how much each word or phrase raises or lowers the chance of admission, then adds those up for a new description. I chose it over a random forest because its weights are readable: the app can show which words pushed the estimate up or down.
+
+**What the computer does.**
+1. Keeps only the text before "DX" (how the fall happened) and cleans it the same way as for the story groups. The diagnosis is left out on purpose: a person describing a fall does not know it yet, and a version that saw it scored a misleadingly high AUC of 0.87.
+2. Turns each note into TF-IDF word and phrase weights (up to 20,000 features, after the same filtering as the story groups).
+3. Fits a logistic regression on the notes. The version reported below was fit on 75% of the notes and tested on the other 25% (fixed seed). The app uses a copy fit on all notes when it starts (about 3 seconds).
+
+**How to read it.** The app shows the estimate rounded to the nearest 5%, next to the overall rate (33%), and the words that pushed it up or down. Those words are patterns in past notes, not causes.
+
+| Measure (held-out 25%) | Result | What it means |
+|---|---|---|
+| AUC | 0.73 | Moderate. The model separates admitted from non-admitted visits better than age, sex, and place alone (0.58) or the story group alone (0.61), but far from perfectly |
+| Calibration | Predicted and actual admission rates match closely in all ten bands (about 8% to 71%) | The percentages are meaningful as descriptions of past visits |
+| Brier score | 0.187 vs 0.219 for always guessing the overall rate | Better than guessing, by a modest margin |
+
+**Role in the app.** Every successful search shows the estimate in a card ("How past visits like this ended"), except in the older-adult mode, where it is hidden so it is not mistaken for a personal forecast. It is a descriptive context for the review, not a risk score.
+
+**Limitations.** It describes who reached the emergency department and was admitted, not anyone's chance of being hurt in a fall. Notes rarely record medications, frailty, or how long a person lay on the floor, which matter most. Fewer than 0.2% of notes (104) record a death, too few to model, so the app does not estimate fatality. Admission also depends on hospital practice, not only on the fall.
+
 ---
+
+## 5 Build and run a benchmark
+
+> *Requirements: the behavior being evaluated; at least 20 representative cases (ordinary, difficult, and failure/edge) with how they were chosen and what counts as correct; measurable criteria and a baseline; aggregate results, example successes and failures, and at least two improvements; prompts, cases, scoring rules, and results available for reproduction.*
+
+**Behaviors evaluated.** Whether the full agent (1) finds relevant notes, (2) stays grounded and avoids advice-like wording, and (3) behaves correctly on failure and edge cases, compared with a keyword-only version and a single AI prompt with no search.
+
+**Cases.** 25 cases in `benchmark/cases.csv`: 10 ordinary, 6 difficult, and 9 failure or edge cases. I wrote them from the kinds of falls found in the data, and each row says why it is included. A case counts as correct under rules written in advance and applied by code (details in `benchmark/README.md`).
+
+**Systems and baselines.** Keyword-only (deterministic, no AI), the full agent, and a single AI prompt (the "no-agent" baseline).
+
+**Criteria.** Task success rate by case type, precision at 5 (share of the top 5 notes that match the scenario words), share of summary items tied to a real case, share of answers with advice-like or overconfident wording, latency, AI calls per case, and the share of runs that fell back to code.
+
+**Reproduce.** `python benchmark/run_benchmark.py`. Prompts are in `agent.py` and the script, cases and scoring rules are in `benchmark/`, and raw results are in `benchmark/results_raw.json`.
+
+### Results
+_Add the results table and chart after running the benchmark (see `benchmark/summary.json` and `benchmark/benchmark_results.png`), then describe two or three successes, two or three failures, and at least two improvements._
+
+---
+
+## 6 Present the finished project in a portfolio
+
+The portfolio page is `docs/index.html`, published with GitHub Pages from the `docs` folder. It contains the embedded running app with usage instructions and an example interaction, the walkthrough video, the product description (what it does, why it matters, who it is for, the dataset, and the main decisions), the benchmark with its design, results, baseline, and failure cases, and a system diagram explaining how the language model, the agent, and the ML fit together.
+
+**Portfolio URL:** _paste the GitHub Pages link here_
+
+---
+
+## Run it and reproduce it
+```
+pip install -r requirements.txt
+# add your key to .streamlit/secrets.toml (never commit this file):  OPENAI_API_KEY = "..."   (optional: OPENAI_MODEL = "...")
+streamlit run app.py
+python tests/test_agent.py            # 16 tests with a fake AI client, no key needed
+python build_ml.py                    # rebuilds the story groups and admission evaluation from ../neiss2024_older_adult_falls.csv
+python benchmark/run_benchmark.py     # needs OPENAI_API_KEY in the environment
+```
+On Streamlit Cloud, put `OPENAI_API_KEY` (and optionally `OPENAI_MODEL` and `MAX_RUNS_PER_SESSION`, the AI-powered searches allowed per visitor session, default 8) under the app's Secrets.
+
+**Data documentation.** Source: U.S. Consumer Product Safety Commission, National Electronic Injury Surveillance System (NEISS), 2024 public file. Used: the older-adult fall records prepared for my midterm (people 65 and older, 57,209 visits; every age in the file is 65 or more). Columns in `data/falls.csv.gz`: `case_number`, `treatment_date`, `age_years`, `sex_label`, `location_label`, `disposition_label`, `diagnosis_label`, `admitted` (1 if the disposition is admitted or hospitalized), `narrative` (hospital-written text), and the ML outputs `group`, `x`, `y`. Text is cleaned in `agent.py` (`full_text` for search, `mechanism_text` for the ML). Dependencies are in `requirements.txt`.
 
 ## Files
 | File | What is in it |
 |---|---|
-| `app.py` | The Streamlit interface: styling (HTML and CSS in the portfolio colors), the three tabs, the form, the results, and the error and empty states |
-| `agent.py` | Everything behind the interface: text cleaning, the OpenAI wrapper, keyword search, and the nine-step agent with its guardrails and fallbacks |
-| `build_ml.py` | The offline ML script (TF-IDF, SVD, K-Means). Run once; it writes the two data files below |
+| `app.py` | The Streamlit interface: styling (HTML and CSS in the portfolio colors), the five screens, the form, results, saved reviews, and the error and empty states |
+| `agent.py` | Everything behind the interface: text cleaning, the OpenAI wrapper, keyword search, the admission model, and the nine-step agent with its guardrails and fallbacks |
+| `build_ml.py` | The offline ML script (TF-IDF, SVD, K-Means, and the admission model's evaluation). Run once; it writes the two data files below |
 | `data/falls.csv.gz` | The 57,209 notes, each with its story group and map position |
-| `data/ml_info.json` | ML metrics, group profiles, and group names |
+| `data/ml_info.json` | ML metrics, group profiles, group names, and the admission model's evaluation |
 | `requirements.txt` | Python packages for Streamlit Cloud |
 | `tests/test_agent.py` | Agent tests using a fake AI client (no key needed) |
-| `docs/` | Figures used in this README |
+| `benchmark/` | The 25 cases, the benchmark script, scoring rules, and results |
+| `docs/` | The portfolio page (`index.html`, `style.css`) and the figures used in this README |
+| `.streamlit/config.toml` | Light theme, so the app looks the same on every device |
 
 ## What was and was not tested
-**Tested:** retrieval, tag checks, the verifier, and all fallbacks, using a fake AI client (13 scenarios pass); the ML outputs; the page logic running top to bottom against a stand-in for Streamlit in all three modes; and the page's HTML and CSS at phone and desktop widths.
-
-**Not tested:** live OpenAI calls (model `gpt-6-astra` and the Responses API), real Streamlit rendering of the button styling, and real users.
+**Tested:** retrieval, tag checks, the verifier, the admission model, and all fallbacks, using a fake AI client (16 tests pass); a rebuild of the ML reproduces the same story groups; the page logic running top to bottom against a stand-in for Streamlit on all five screens and all three modes; the benchmark script end to end with a fake AI client; and the portfolio page at phone and desktop widths. The deployed app has been run with a live key.
+**Limits of this testing:** I wrote and checked the code in an environment that cannot reach the OpenAI API or run Streamlit, so live behavior is confirmed only by running the deployed app and the benchmark with a real key. Benchmark results and any user-testing results are reported in section 5 once run.
 
 Data: U.S. CPSC NEISS 2024, adults 65+ falls. Not medical advice.
