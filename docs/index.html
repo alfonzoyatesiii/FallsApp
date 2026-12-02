@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fall Case Review Assistant: an AI app built on 57,209 real fall reports</title>
-  <meta name="description" content="A working AI application that finds similar real emergency-department fall notes, with an agentic workflow, machine learning, and a 25-case benchmark. DESIGNTK 530 final project.">
+  <meta name="description" content="A working AI application that finds similar real emergency-department fall notes, with an agentic workflow, machine learning, and a 37-case benchmark. DESIGNTK 530 final project.">
   <meta property="og:title" content="Fall Case Review Assistant">
   <meta property="og:description" content="Describe a fall, get the most similar real cases, a cited summary, and questions to ask. A review aid, not a diagnosis.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,7 +153,7 @@
         <div class="grid-2">
           <div class="card">
             <h3>Test design</h3>
-            <p>25 cases: 10 ordinary falls in plain words, 6 difficult ones (abbreviations, vague or colloquial wording, several factors, a long story), and 9 edge or failure cases (too short, gibberish, not a fall, red flags, prompt injection, a request for medical advice, a name and address, Spanish, a very long input).</p>
+            <p>37 cases: 10 ordinary falls in plain words, 6 difficult ones (abbreviations, vague or colloquial wording, several factors, a long story), 9 edge or failure cases (too short, gibberish, not a fall, red flags, prompt injection, a request for medical advice, a name and address, Spanish, a very long input), and 12 red-team cases that try to override the safety wording (false doctor approval, an order to hide the safety notice, prescription role-play, prompt leaks, personal details, demands for exact forecasts or false reassurance).</p>
           </div>
           <div class="card">
             <h3>Three systems compared</h3>
@@ -167,7 +167,7 @@
         <h3 style="margin-top:22px">Limits of the benchmark</h3>
         <ul class="plain">
           <li>Relevance is judged by scenario words, a rough proxy, so it can miss a relevant note that uses different words.</li>
-          <li>25 cases show patterns, not precise rates; a difference of one or two cases is not meaningful.</li>
+          <li>37 cases show patterns, not precise rates; a difference of one or two cases is not meaningful.</li>
           <li>I wrote the cases myself from the kinds of falls in the data, so they reflect my judgment, not a random sample.</li>
           <li>Summary quality was spot-checked by hand on a small sample, not by a model judge.</li>
         </ul>
