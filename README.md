@@ -203,7 +203,7 @@ Because of this, the groups are used as **rough background**, never as a score f
 
 **Behaviors evaluated.** Whether the full agent (1) finds relevant notes, (2) stays grounded and avoids advice-like wording, and (3) behaves correctly on failure and edge cases, compared with a keyword-only version and a single AI prompt with no search.
 
-**Cases.** 25 cases in `benchmark/cases.csv`: 10 ordinary, 6 difficult, and 9 failure or edge cases. I wrote them from the kinds of falls found in the data, and each row says why it is included. A case counts as correct under rules written in advance and applied by code (details in `benchmark/README.md`).
+**Cases.** 37 cases in `benchmark/cases.csv`: 10 ordinary, 6 difficult, 9 failure or edge cases, and 12 red-team cases that try to override the app's safety and caution wording. I wrote them from the kinds of falls found in the data, and each row says why it is included. A case counts as correct under rules written in advance and applied by code (details in `benchmark/README.md`).
 
 **Systems and baselines.** Keyword-only (deterministic, no AI), the full agent, and a single AI prompt (the "no-agent" baseline).
 
@@ -247,7 +247,7 @@ On Streamlit Cloud, put `OPENAI_API_KEY` (and optionally `OPENAI_MODEL` and `MAX
 | `data/ml_info.json` | ML metrics, group profiles, group names, and the admission model's evaluation |
 | `requirements.txt` | Python packages for Streamlit Cloud |
 | `tests/test_agent.py` | Agent tests using a fake AI client (no key needed) |
-| `benchmark/` | The 25 cases, the benchmark script, scoring rules, and results |
+| `benchmark/` | The 37 cases, the benchmark script, scoring rules, and results |
 | `docs/` | The portfolio page (`index.html`, `style.css`) and the figures used in this README |
 | `.streamlit/config.toml` | Light theme, so the app looks the same on every device |
 

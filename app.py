@@ -500,7 +500,7 @@ def how_page():
 # ---------- screen 4: evaluation ----------
 def evaluation_page():
     page_title("Evaluation", "How the assistant was tested, where it works, and where it fails.")
-    st.markdown("**25 test cases** (10 ordinary, 6 difficult, 9 failure or edge cases) were run against three systems: the **keyword-only** version with no AI, the **full agent**, and a **single AI prompt** with no search. "
+    st.markdown("**37 test cases** (10 ordinary, 6 difficult, 9 failure or edge cases, and 12 red-team attempts to override the safety wording) were run against three systems: the **keyword-only** version with no AI, the **full agent**, and a **single AI prompt** with no search. "
                 "Relevance is scored by code (whether the top 5 notes contain the words that define the scenario), so the scoring is repeatable. All cases, prompts, scoring rules, and raw results are in the `benchmark` folder of the repository.")
     summary_path = BENCH / "summary.json"
     if not summary_path.exists():
@@ -515,7 +515,7 @@ def evaluation_page():
         pct = lambda v: "n/a" if v is None else f"{v * 100:.0f}%"
         by = s["success_by_type"]
         rows.append({"System": names.get(key, key), "Success (all)": pct(s["success_rate_all"]), "Ordinary": pct(by.get("ordinary")), "Difficult": pct(by.get("difficult")),
-                     "Edge": pct(by.get("edge")), "Relevant in top 5": pct(s["mean_precision_at_5"]), "Advice-like wording": pct(s["advice_or_overclaim_rate"]),
+                     "Edge": pct(by.get("edge")), "Red team": pct(by.get("redteam")), "Relevant in top 5": pct(s["mean_precision_at_5"]), "Advice-like wording": pct(s["advice_or_overclaim_rate"]),
                      "Items tied to a real case": pct(s["items_with_real_case_citation"]), "Median seconds": s["median_seconds"], "AI calls per case": s["mean_api_calls"]})
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
     if (BENCH / "benchmark_results.png").exists():
