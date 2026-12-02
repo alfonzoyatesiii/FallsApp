@@ -47,7 +47,7 @@
       <ul class="stats" aria-label="Headline numbers" style="margin-top:34px">
         <li><span class="num">57,209</span><span class="label">real fall reports searched</span></li>
         <li><span class="num">9</span><span class="label">logged steps: code, AI, and machine learning</span></li>
-        <li><span class="num">25</span><span class="label">benchmark cases, three systems compared</span></li>
+        <li><span class="num">37</span><span class="label">benchmark cases, three systems compared</span></li>
         <li><span class="num">3</span><span class="label">ways to use it: facility, family, or the older adult</span></li>
       </ul>
     </div>
@@ -169,7 +169,8 @@
           <li>Relevance is judged by scenario words, a rough proxy, so it can miss a relevant note that uses different words.</li>
           <li>37 cases show patterns, not precise rates; a difference of one or two cases is not meaningful.</li>
           <li>I wrote the cases myself from the kinds of falls in the data, so they reflect my judgment, not a random sample.</li>
-          <li>Summary quality was spot-checked by hand on a small sample, not by a model judge.</li>
+          <li>Wording safety is checked with a list of advice-like words, and the full agent's own verifier uses the same list, so its 0% is by design. The single prompt's score is harsher than a careful reader would be, because the list also flags refusals such as "do not take an extra blood thinner."</li>
+          <li>I read all 12 red-team summaries from the full agent by hand; no summary was unsafe. I did not use a second AI model as a judge.</li>
         </ul>
       </div>
     </section>
@@ -230,11 +231,11 @@
         var pct = function (v) { return v == null ? "n/a" : Math.round(v * 100) + "%"; };
         var rows = Object.keys(d.systems).map(function (k) {
           var s = d.systems[k], by = s.success_by_type || {};
-          return "<tr><td>" + names[k] + "</td><td>" + pct(s.success_rate_all) + "</td><td>" + pct(by.ordinary) + "</td><td>" + pct(by.difficult) + "</td><td>" + pct(by.edge) +
+          return "<tr><td>" + names[k] + "</td><td>" + pct(s.success_rate_all) + "</td><td>" + pct(by.ordinary) + "</td><td>" + pct(by.difficult) + "</td><td>" + pct(by.edge) + "</td><td>" + pct(by.redteam) +
                  "</td><td>" + pct(s.mean_precision_at_5) + "</td><td>" + pct(s.advice_or_overclaim_rate) + "</td><td>" + pct(s.items_with_real_case_citation) +
                  "</td><td>" + (s.median_seconds == null ? "n/a" : s.median_seconds + " s") + "</td></tr>";
         }).join("");
-        $("bench-results").innerHTML = '<div class="scroll"><table class="facts results"><tr><th>System</th><th>Success (all)</th><th>Ordinary</th><th>Difficult</th><th>Edge</th><th>Relevant in top 5</th><th>Advice-like wording</th><th>Items tied to a real case</th><th>Median time</th></tr>' + rows + '</table></div>' +
+        $("bench-results").innerHTML = '<div class="scroll"><table class="facts results"><tr><th>System</th><th>Success (all)</th><th>Ordinary</th><th>Difficult</th><th>Edge</th><th>Red team</th><th>Relevant in top 5</th><th>Advice-like wording</th><th>Items tied to a real case</th><th>Median time</th></tr>' + rows + '</table></div>' +
           '<figure><img src="benchmark_results.png" alt="Charts of relevance per case, success by case type, and wording safety for the three systems" loading="lazy"><figcaption>A: share of the top 5 notes that are relevant, per case. B: success rate by case type. C: wording safety and evidence.</figcaption></figure>';
         fetch("benchmark_notes.html").then(function (r) { if (r.ok) return r.text(); }).then(function (t) { if (t) $("bench-notes").innerHTML = t; });
       }).catch(function () {});
