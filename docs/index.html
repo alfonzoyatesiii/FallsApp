@@ -219,6 +219,8 @@
         var sep = APP_URL.indexOf("?") === -1 ? "?" : "&";
         $("app-frame").innerHTML = '<iframe src="' + APP_URL + sep + 'embed=true" title="Fall Case Review Assistant app" loading="lazy"></iframe>';
         $("app-link").href = APP_URL; $("open-app").href = APP_URL;
+        $("app-link").target = "_blank"; $("open-app").target = "_blank";
+        $("app-link").rel = "noopener"; $("open-app").rel = "noopener";
       }
       if (VIDEO_URL) $("video-frame").innerHTML = '<iframe src="' + VIDEO_URL + '" title="Walkthrough video" allowfullscreen loading="lazy"></iframe>';
       if (REPO_URL) $("repo-link").href = REPO_URL;
