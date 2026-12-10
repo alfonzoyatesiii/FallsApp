@@ -1,4 +1,4 @@
-/* Falls in Older Adults: portfolio page styles.
+/* Handrail: portfolio page styles.
    Design idea: a warm night-light glow (amber) against deep navy blue, on a cool off-white page.
    Large, high-contrast type for easy reading. Bold is used sparingly, mainly for headings. */
 
@@ -200,3 +200,6 @@ pre { background: var(--blue-deep); color: #e8eefa; padding: 16px 18px; border-r
 .stack { display:flex; flex-direction:column; gap:18px; }
 .stack .card { width:100%; max-width:none; }
 .stack .card p { max-width:none; }
+
+.nav .brand { display:flex; align-items:center; gap:8px; }
+.nav .brand svg { flex:none; }
