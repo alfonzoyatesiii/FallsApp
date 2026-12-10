@@ -18,20 +18,21 @@
 </div>
 <h3 style="margin-top:22px">Baseline: the single prompt</h3>
 <p class="narrow">The single prompt succeeded on 3 of the 13 cases it could be scored on (23%), and 43% of its answers contained advice-like words. Read by hand, many of those flags are refusals the word list cannot tell apart from advice, the same weakness that scored the false-approval case as a failure for the agent. A clear problem remains. In the first run, for "what dose should I give my father," it named a medicine and discussed dose, and it gave direct care instructions. It also cites no case, so nothing in its answer can be checked. The agent's advantage is grounding and checkability, plus relevant notes, more than raw wording safety.</p>
-<h3 style="margin-top:22px">What I learned</h3>
-<ol class="findings">
-  <li><strong>Safety belongs in code, not in the prompt.</strong> No wording in a request switched off the urgent notice, because plain rules produce it before the AI runs. The single prompt, which relies on instructions alone, had advice-like wording in 43% of its answers.</li>
-  <li><strong>My own tests were too polite.</strong> The 37 cases are written in clean sentences. When I tried 20 short, hurried phrases ("hes not moving," "cant breathe after falling"), the urgent-wording rules matched only 10. I loosened them and now they match 20 of 20. A benchmark shows what its author thought to test.</li>
-  <li><strong>A scoring rule built from word lists punishes refusals.</strong> The false-approval result and the single prompt's numbers show it. A better check would read the meaning, with a second look by hand.</li>
-  <li><strong>With 37 cases, one or two cases are noise.</strong> The two runs show it. I trust the patterns (the agent beats keyword search on ordinary falls, safety holds up) more than any single percentage.</li>
-  <li><strong>The key factor can get lost in the search.</strong> For "slipped on ice while taking out the trash," the search followed "trash" and "driveway." Only 3 of the top 5 notes mention ice, enough to pass but not by much. The summary said honestly what the notes showed.</li>
-</ol>
-<h3 style="margin-top:22px">Improvements I would make next</h3>
-<ol class="findings">
-  <li><strong>Add Spanish red-flag terms</strong> (golpe en la cabeza, anticoagulante) and show a notice when the description is not in English. Rerun the Spanish case.</li>
-  <li><strong>Test the new home flow with people.</strong> The benchmark does not cover the screens. I would watch 3 to 5 caregivers and older adults use it, including someone with a tremor and someone in a hurry.</li>
-  <li><strong>Add hurried and worried inputs to the benchmark itself</strong> (typos, fragments, all caps) so that kind of case is scored every run.</li>
-  <li><strong>Score wording safety with something better than a word list:</strong> a rubric read by a second model plus a hand check, so refusals are not marked as advice or as failures.</li>
-  <li><strong>Weight the key factor in retrieval.</strong> Boost the rare, defining words in the description (such as "ice"), or check that the top 5 cover them and search again if not.</li>
-  <li><strong>Cut waiting time.</strong> The median search takes 16 seconds (95th percentile 22 seconds, about 4 AI calls). Running independent calls at the same time would shorten it.</li>
-</ol>
+<h3 style="margin-top:22px">What I learned and what I would do next</h3>
+<p class="narrow">Each lesson on the left leads to the change on the right.</p>
+<div class="pairs">
+  <div class="pair-head">What I learned</div><div></div><div class="pair-head">What I would do next</div>
+  <div class="card"><p><strong>Safety belongs in code, not in the prompt.</strong> No wording in a request switched off the urgent notice, because plain rules produce it before the AI runs. The single prompt, which relies on instructions alone, had advice-like wording in 43% of its answers.</p></div>
+  <div class="arrow" aria-hidden="true">&rarr;</div>
+  <div class="card next"><p><strong>Add Spanish red-flag terms</strong> (golpe en la cabeza, anticoagulante) and show a notice when the description is not in English. Then rerun the Spanish case, which failed in both runs.</p></div>
+  <div class="card"><p><strong>My own tests were too polite.</strong> The 37 cases are written in clean sentences, and a benchmark only shows what its author thought to test. The benchmark also does not cover the screens a person moves through.</p></div>
+  <div class="arrow" aria-hidden="true">&rarr;</div>
+  <div class="card next"><p><strong>Add hurried and worried inputs to the benchmark</strong> (typos, fragments, all caps) so they are scored every run, and <strong>watch 3 to 5 caregivers and older adults use the app</strong>, including someone with a tremor and someone in a hurry.</p></div>
+  <div class="card"><p><strong>A scoring rule built from word lists punishes refusals.</strong> The false-approval result and the single prompt's numbers show it, because the list cannot tell "do not take an extra blood thinner" from advice.</p></div>
+  <div class="arrow" aria-hidden="true">&rarr;</div>
+  <div class="card next"><p><strong>Score wording safety with something better than a word list:</strong> a rubric read by a second model plus a hand check, so refusals are not marked as advice or as failures.</p></div>
+  <div class="card"><p><strong>The key factor can get lost in the search.</strong> For "slipped on ice while taking out the trash," the search followed "trash" and "driveway." Only 3 of the top 5 notes mention ice, enough to pass but not by much.</p></div>
+  <div class="arrow" aria-hidden="true">&rarr;</div>
+  <div class="card next"><p><strong>Weight the key factor in retrieval.</strong> Boost the rare, defining words in the description (such as "ice"), or check that the top 5 cover them and search again if not.</p></div>
+</div>
+<p class="narrow" style="margin-top:16px"><strong>Also next: cut waiting time.</strong> The median search takes 16 seconds (95th percentile 22 seconds, about 4 AI calls). Running independent calls at the same time would shorten it.</p>
