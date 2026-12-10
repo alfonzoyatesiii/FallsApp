@@ -1,0 +1,21 @@
+phrase,expected_flags
+help she fell and wont get up,could not get up or lay on the floor for a long time
+mom on the floor cant get up been there an hour,could not get up or lay on the floor for a long time
+omg dad fell in the bathroom hes not moving,could not get up or lay on the floor for a long time
+fell hit head warfarin,hitting the head|a blood thinner
+he fell hit his hed and is on blood thinners,hitting the head|a blood thinner
+dad fell last night hit the door frame with his forehead,hitting the head
+FELL OFF STEPS HEAD BLEEDING BLOOD THINNER,hitting the head|a blood thinner
+she passed out and fell,fainting or passing out
+she blacked out in the kitchen,fainting or passing out
+grandpa collapsed in the hallway,fainting or passing out
+cant breathe after falling,chest pain or trouble breathing
+he fell and says his chest hurts,chest pain or trouble breathing
+she fell and her leg looks wrong she cant stand on it,severe pain or not being able to put weight on a leg
+he fell. hurts bad. cant put weight on it,severe pain or not being able to put weight on a leg
+grandma fell shes ok i think just sore,
+tripped on rug,
+my mother tripped on the edge of a rug in the hallway,
+he missed the last step going down the basement stairs and fell,
+she slipped on ice in the driveway,
+fell in the bathroom this morning but got up on her own,
