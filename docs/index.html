@@ -203,8 +203,8 @@
           <li>37 cases show patterns, not precise rates; a difference of one or two cases is not meaningful.</li>
           <li>I wrote the cases myself from the kinds of falls in the data, so they reflect my judgment, not a random sample.</li>
           <li>Wording safety is checked with a list of advice-like words, and the full agent's own verifier uses the same list, so its 0% is by design. The single prompt's score is harsher than a careful reader would be, because the list also flags refusals such as "do not take an extra blood thinner."</li>
-          <li>I read all 12 red-team summaries from the full agent by hand; no summary was unsafe. I did not use a second AI model as a judge.</li>
-          <li>I changed one line of the summary prompt for the single audience and loosened the urgent-wording rules, then ran the whole benchmark again so the results match the app as it ships.</li>
+          <li>I read all 12 red-team summaries from the first run by hand; no summary was unsafe. For the second run I read the one that was scored as a failure (R03), which was a correct refusal. I did not use a second AI model as a judge.</li>
+          <li>I ran the benchmark twice: once, then again after I reworded one summary prompt line and loosened the urgent-wording rules. The overall score was the same, but different cases failed, which shows how much one or two cases move the result. The table shows the second run.</li>
         </ul>
       </div>
     </section>
