@@ -222,3 +222,35 @@ pre { background: var(--blue-deep); color: #e8eefa; padding: 16px 18px; border-r
   .hero-intro .lede { grid-area: lede; }
   .hero-logo { grid-area: logo; padding: 12px; border-radius: 18px; }
 }
+
+/* ---------- icons ---------- */
+.ico { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--amber-soft); color: #8a5a0a; flex: none; }
+.ico.sm { width: 28px; height: 28px; margin-right: 10px; vertical-align: middle; }
+.ico.sm svg { width: 16px; height: 16px; }
+.sico { display: block; color: var(--amber); margin-bottom: 8px; }
+.icard { display: flex; gap: 16px; align-items: flex-start; }
+.icard h3 { margin: 2px 0 6px; }
+.icard p { margin: 0 0 8px; }
+.icard p:last-child { margin-bottom: 0; }
+.stack.icards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+.dgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.btiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 0 0 4px; }
+.btiles .icard { align-items: center; }
+.btiles .big { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: var(--blue-deep); margin: 0; }
+.btiles .sm { font-size: 0.93rem; color: var(--muted); margin: 4px 0 0; }
+.fbks { display: grid; gap: 12px; margin-bottom: 8px; }
+.fbk { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.fbk summary { list-style: none; display: flex; gap: 14px; align-items: center; padding: 14px 18px; cursor: pointer; }
+.fbk summary::-webkit-details-marker { display: none; }
+.ftxt { flex: 1; min-width: 0; display: block; }
+.fh { display: block; font-weight: 600; color: var(--blue-deep); }
+.who { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
+.fo { display: block; color: var(--muted); font-size: 0.97rem; margin-top: 2px; }
+.fthumb { width: 54px; height: 76px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+.tog { font-size: 0.9rem; color: var(--blue); white-space: nowrap; text-decoration: underline; }
+.t-less { display: none; }
+.fbk[open] .t-more { display: none; }
+.fbk[open] .t-less { display: inline; }
+.fbody { padding: 0 18px 16px 76px; color: var(--ink); }
+.fbk[open] summary { padding-bottom: 8px; }
+@media (max-width: 640px) { .fthumb { display: none; } .fbody { padding-left: 18px; } .icard { gap: 12px; } .ico { width: 38px; height: 38px; } .tog { display: none; } }
