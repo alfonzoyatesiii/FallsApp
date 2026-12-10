@@ -268,3 +268,12 @@ pre { background: var(--blue-deep); color: #e8eefa; padding: 16px 18px; border-r
   .pairs .arrow { transform: rotate(90deg); height: 24px; }
   .pairs .card:nth-of-type(odd) { margin-top: 10px; }
 }
+
+/* ---------- results table on small screens: keep it a table and scroll sideways ---------- */
+.facts.results { min-width: 780px; }
+.facts.results th, .facts.results td { display: table-cell; width: auto; }
+.facts.results tr { display: table-row; }
+.facts.results th:first-child, .facts.results td:first-child { position: sticky; left: 0; background: #eaf0f9; z-index: 1; min-width: 118px; box-shadow: 1px 0 0 var(--line); }
+.facts.results td:first-child { background: var(--card); }
+.swipe { display: none; font-size: 0.88rem; color: var(--muted); margin: 0 0 6px; }
+@media (max-width: 820px) { .swipe { display: block; } }
