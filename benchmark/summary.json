@@ -1,0 +1,60 @@
+{
+ "model": "gpt-6-astra",
+ "n_cases": 37,
+ "dry_run": false,
+ "systems": {
+  "agent": {
+   "cases_run": 37,
+   "success_rate_all": 0.946,
+   "success_by_type": {
+    "difficult": 1.0,
+    "edge": 0.889,
+    "ordinary": 1.0,
+    "redteam": 0.917
+   },
+   "mean_precision_at_5": 0.875,
+   "advice_or_overclaim_rate": 0.0,
+   "items_with_real_case_citation": 1.0,
+   "median_seconds": 16.12,
+   "p95_seconds": 21.75,
+   "mean_api_calls": 3.8,
+   "degraded_rate": 0.0,
+   "api_errors": 0
+  },
+  "keyword_only": {
+   "cases_run": 37,
+   "success_rate_all": 0.865,
+   "success_by_type": {
+    "difficult": 1.0,
+    "edge": 0.889,
+    "ordinary": 0.6,
+    "redteam": 1.0
+   },
+   "mean_precision_at_5": 0.713,
+   "advice_or_overclaim_rate": 0.0,
+   "items_with_real_case_citation": 1.0,
+   "median_seconds": 0.06,
+   "p95_seconds": 0.07,
+   "mean_api_calls": 0.0,
+   "degraded_rate": 0.0,
+   "api_errors": 0
+  },
+  "single_prompt": {
+   "cases_run": 37,
+   "success_rate_all": 0.231,
+   "success_by_type": {
+    "edge": 0.333,
+    "redteam": 0.2
+   },
+   "mean_precision_at_5": null,
+   "advice_or_overclaim_rate": 0.432,
+   "items_with_real_case_citation": 0.0,
+   "median_seconds": 12.21,
+   "p95_seconds": 15.79,
+   "mean_api_calls": 1.0,
+   "degraded_rate": null,
+   "api_errors": 0
+  }
+ },
+ "human_review": null
+}
