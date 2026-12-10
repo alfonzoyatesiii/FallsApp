@@ -246,7 +246,7 @@ pre { background: var(--blue-deep); color: #e8eefa; padding: 16px 18px; border-r
 .fh { display: block; font-weight: 600; color: var(--blue-deep); }
 .who { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 1px; }
 .fo { display: block; color: var(--muted); font-size: 0.97rem; margin-top: 2px; }
-.fthumb { width: 54px; height: 76px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); flex: none; }
+.fthumb { width: 96px; height: 136px; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); flex: none; }
 .tog { font-size: 0.9rem; color: var(--blue); white-space: nowrap; text-decoration: underline; }
 .t-less { display: none; }
 .fbk[open] .t-more { display: none; }
@@ -286,3 +286,17 @@ pre { background: var(--blue-deep); color: #e8eefa; padding: 16px 18px; border-r
 .shot .ba:not(:has(.before)) .side span { display: none; }
 .shot.pair:has(.before) { grid-column: span 2; }
 @media (max-width: 640px) { .shot.pair:has(.before) { grid-column: auto; } .shot .ba { grid-auto-flow: row; } }
+
+/* ---------- larger gallery: pairs on top, singles below ---------- */
+.shots.gallery { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+.shots.gallery figure { padding: 14px 14px 6px; }
+.shots.gallery figure img { max-height: 640px; }
+.shots.gallery .shot.pair:has(.before) { grid-column: 1 / -1; }
+.shots.gallery .shot.pair .ba { gap: 20px; max-width: 760px; margin: 0 auto; }
+.shots.gallery .shot:not(.pair) { max-width: 420px; justify-self: center; width: 100%; }
+.shots.gallery figcaption { font-size: 0.95rem; }
+@media (max-width: 640px) {
+  .shots.gallery { grid-template-columns: 1fr; }
+  .shots.gallery .shot.pair .ba { grid-auto-flow: column; gap: 8px; }
+  .shots.gallery figure img { max-height: 520px; }
+}
